@@ -1,114 +1,217 @@
-/* تحسين عام */
+/* ===== General ===== */
+
 * {
     box-sizing: border-box;
 }
 
 html,
 body {
+    width: 100%;
     overflow-x: hidden;
 }
 
-/* المحتوى */
+
+/* ===== Content ===== */
+
 .content {
+
     flex: 1;
+
+    width: 100%;
+
     padding: 10px;
+
 }
 
-/* الكروت */
+
+
+/* ===== Cards ===== */
+
 .cards {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+
 }
+
 
 .card {
-    flex: 1 1 220px;
-    min-width: 220px;
-    margin-left: 0;
-}
 
-/* الجدول */
-table {
     width: 100%;
+
+    min-width: 0;
+
+    height: 150px;
+
+}
+
+
+
+/* ===== Table ===== */
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+}
+
+
+.table-container {
+
+    width: 100%;
+
     overflow-x: auto;
-    display: block;
+
 }
 
-/* Tablet */
-@media (max-width: 992px) {
 
-    .card {
-        flex: 1 1 calc(50% - 10px);
-    }
 
-    .menu {
-        width: 70px;
-    }
+/* ===== Tablet ===== */
 
-    .menu:hover {
-        width: 220px;
-    }
-}
 
-/* Mobile */
-@media (max-width: 768px) {
+@media(max-width:992px){
 
-    body {
-        flex-direction: column;
-    }
-
-    .menu {
-        width: 100%;
-        height: auto;
-        padding: 10px;
-    }
-
-    .menu:hover {
-        width: 100%;
-    }
-
-    .profile {
-        justify-content: center;
-        margin-bottom: 15px;
-    }
-
-    .log-out-link {
-        margin-top: 10px;
-    }
 
     .cards {
-        flex-direction: column;
+
+        grid-template-columns: repeat(2, 1fr);
+
     }
 
-    .card {
-        width: 100%;
-        min-width: 100%;
-        margin: 0;
+
+    .menu {
+
+        width: 70px;
+
     }
 
-    table {
-        font-size: 14px;
+
+    .menu:hover {
+
+        width: 230px;
+
     }
+
+
 }
 
-/* Small Phones */
-@media (max-width: 480px) {
 
-    .profile h2 {
-        font-size: 16px;
+
+/* ===== Mobile ===== */
+
+
+@media(max-width:768px){
+
+
+    body {
+
+        flex-direction: column;
+
     }
 
-    .title-info {
-        padding: 0 10px;
-        font-size: 14px;
+
+
+    .menu {
+
+        width: 100%;
+
+        height: auto;
+
+        padding: 15px;
+
     }
+
+
+    .menu:hover {
+
+        width: 100%;
+
+    }
+
+
+
+    .profile {
+
+        justify-content: center;
+
+        margin-bottom: 15px;
+
+    }
+
+
+
+    .cards {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
 
     .card {
+
         height: 120px;
+
     }
 
-    a {
-        gap: 15px;
-        font-size: 14px;
+
+
+    .log-out-link {
+
+        margin-top: 15px;
+
     }
+
+
+
+}
+
+
+
+/* ===== Small Mobile ===== */
+
+
+@media(max-width:480px){
+
+
+    .profile h2 {
+
+        font-size: 16px;
+
+    }
+
+
+
+    .title-info {
+
+        font-size: 14px;
+
+        padding: 0 10px;
+
+    }
+
+
+
+    a {
+
+        font-size: 14px;
+
+        gap: 15px;
+
+    }
+
+
+
+    table {
+
+        font-size: 13px;
+
+    }
+
+
 }
