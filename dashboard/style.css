@@ -1,142 +1,114 @@
+/* تحسين عام */
 * {
-    padding: 0;
-    margin: 0;
-    color: white;
+    box-sizing: border-box;
 }
 
 html,
 body {
-    overflow: hidden;
+    overflow-x: hidden;
 }
 
-body {
-    background-color: #001;
-    color: white;
-    width: 100%;
-    height: 100vh;
-    display: flex;
-
-}
-
-.menu {
-    background-color: #123;
-    width: 45px;
-    overflow: hidden;
-    height: 100vh;
-    padding: 20px;
-}
-
-.menu:hover {
-    width: 260px;
-    transition-duration: 1s;
-}
-
-.img-box img {
-    width: 35px;
-    height: 35px;
-    margin: 2px auto;
-    border-radius: 50px;
-    border: solid white 3px;
-    flex-shrink: 0;
-}
-
-a {
-    text-decoration: none;
-    display: block;
-    padding: 10px;
-    margin: 5px 0;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    transition: .5s;
-    gap: 35px;
-}
-
-.menu div a:hover,
-.home-link {
-    background-color: #ffffff55;
-    border-radius: 8px;
-}
-
-.log-out-link {
-    margin-top: 140px;
-    background-color: red;
-    border-radius: 8px;
-}
-
-.profile {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-}
-
-.profile h2 {
-    font-size: 20px;
-}
-
+/* المحتوى */
 .content {
-    width: 100%;
-    gap: 10px;
+    flex: 1;
+    padding: 10px;
+}
+
+/* الكروت */
+.cards {
     display: flex;
     flex-wrap: wrap;
-    flex-direction: column;
-}
-
-.title-info {
-    background-color: #0481ff;
-    margin: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 45px;
-    border-radius: 10px;
+    gap: 10px;
 }
 
 .card {
-    display: inline-flex;
-
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-    background-color: #123;
-    width: 23%;
-    height: 150px;
-    margin-left: 10px;
-    border-radius: 20px;
-
+    flex: 1 1 220px;
+    min-width: 220px;
+    margin-left: 0;
 }
 
-
-.card:hover {
-    background-color: #ffffff55;
-    transition: .5s;
-}
-
-.cards {
-    display: flex;
-    gap: 10px;
-    flex-wrap: nowrap;
-    margin-top: 10px;
-}
-
+/* الجدول */
 table {
-    text-align: center;
-    border-spacing: 20px;
+    width: 100%;
+    overflow-x: auto;
+    display: block;
 }
 
-thead {
-    background-color: #0481ff;
-    height: 30px;
+/* Tablet */
+@media (max-width: 992px) {
+
+    .card {
+        flex: 1 1 calc(50% - 10px);
+    }
+
+    .menu {
+        width: 70px;
+    }
+
+    .menu:hover {
+        width: 220px;
+    }
 }
 
-th,
-td {
-    border-radius: 10px;
+/* Mobile */
+@media (max-width: 768px) {
+
+    body {
+        flex-direction: column;
+    }
+
+    .menu {
+        width: 100%;
+        height: auto;
+        padding: 10px;
+    }
+
+    .menu:hover {
+        width: 100%;
+    }
+
+    .profile {
+        justify-content: center;
+        margin-bottom: 15px;
+    }
+
+    .log-out-link {
+        margin-top: 10px;
+    }
+
+    .cards {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+        min-width: 100%;
+        margin: 0;
+    }
+
+    table {
+        font-size: 14px;
+    }
 }
 
-td {
-    background-color: #123;
-    height: 30px;
+/* Small Phones */
+@media (max-width: 480px) {
 
+    .profile h2 {
+        font-size: 16px;
+    }
+
+    .title-info {
+        padding: 0 10px;
+        font-size: 14px;
+    }
+
+    .card {
+        height: 120px;
+    }
+
+    a {
+        gap: 15px;
+        font-size: 14px;
+    }
 }
